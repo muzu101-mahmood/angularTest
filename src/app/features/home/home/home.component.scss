@@ -1,0 +1,7 @@
+.home-container {
+  min-height: 100vh;
+  
+  @media (max-width: 768px) {
+    padding: 0.5rem;
+  }
+}

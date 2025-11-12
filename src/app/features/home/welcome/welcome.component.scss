@@ -1,0 +1,498 @@
+// Variables
+$glass-primary: #600AFF;
+$glass-secondary: #814DFF;
+$glass-accent: #5D00FF;
+$glass-highlight: #8B5CF6;
+$glass-background: #121212; // Dark background
+$glass-shadow: rgba(96, 10, 255, 0.3);
+$glass-gradient: linear-gradient(135deg, $glass-primary, $glass-secondary);
+$glass-surface: rgba(255, 255, 255, 0.1);
+$glass-border: rgba(255, 255, 255, 0.1);
+
+// Mixins for responsive design
+@mixin for-phone-only {
+  @media (max-width: 599px) { @content; }
+}
+
+@mixin for-tablet-portrait {
+  @media (min-width: 600px) and (max-width: 899px) { @content; }
+}
+
+@mixin for-tablet-landscape {
+  @media (min-width: 900px) and (max-width: 1199px) { @content; }
+}
+
+@mixin for-desktop {
+  @media (min-width: 1200px) { @content; }
+}
+
+.welcome-container {
+  padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: $glass-background;
+  color: white;
+  
+  @include for-phone-only {
+    padding: 1rem;
+  }
+}
+
+// Loading Container
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  width: 100%;
+  
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top-color: $glass-primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Error Container
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  width: 100%;
+  padding: 2rem;
+  
+  .error-message {
+    color: #FF5555;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  
+  .retry-button {
+    background-color: $glass-primary;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background-color: $glass-secondary;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Dashboard Content
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+// Speed Gauge Container
+.speed-gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // margin-bottom: 2rem;
+  width: 100%;
+}
+
+// Speed Gauge
+.speed-gauge {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  background-color: rgba(0, 0, 0, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  
+  &::before {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: conic-gradient(
+      transparent 0%, 
+      transparent 40%, 
+      #7DFF73 40%, 
+      #7DFF73 70%,
+      transparent 70%,
+      transparent 100%
+    );
+    mask: radial-gradient(transparent 58%, white 59%);
+    -webkit-mask: radial-gradient(transparent 58%, white 59%);
+    transform: rotate(135deg);
+    filter: drop-shadow(0 0 10px rgba(138, 255, 128, 0.8)) drop-shadow(0 0 15px rgba(138, 255, 128, 0.4));
+  }
+  
+  .gauge-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: -0.5rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+  
+  .gauge-unit {
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    margin-left: 5px;
+    display: inline-block;
+  }
+  
+  .gauge-label {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 0.75rem;
+    // text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+}
+
+// Refresh Button
+.refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+  }
+  
+  svg {
+    fill: white;
+  }
+}
+
+// Device Image Container
+.device-image-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem 0 2rem;
+  
+  .device-image {
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    //box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+    margin-bottom: 1rem;
+    
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+  
+  .device-info {
+    text-align: center;
+    
+    .device-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 0.3rem;
+    }
+    
+    .device-serial {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 0.3rem;
+    }
+    
+    .device-version {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+// Status Info
+.status-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  padding: 0.5rem;
+  
+  @include for-phone-only {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .status-card {
+    background-color: rgba(30, 30, 35, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 0.6rem 1rem;
+    min-width: 120px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    
+    &.online {
+      color: #8AFF80;
+      
+      .status-dot {
+        background-color: #8AFF80;
+        box-shadow: 0 0 8px rgba(138, 255, 128, 0.7);
+      }
+    }
+    
+    &.offline {
+      color: #FF5555;
+      
+      .status-dot {
+        background-color: #FF5555;
+        box-shadow: 0 0 8px rgba(255, 85, 85, 0.7);
+      }
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+  }
+  
+  .status-time, .status-ip {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// Cryptocurrency Cards
+.crypto-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  margin-top: 1rem;
+  
+  @include for-tablet-portrait {
+    flex-wrap: wrap;
+  }
+  
+  @include for-phone-only {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .crypto-card {
+    background-color: rgba(30, 30, 35, 0.4);
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(5px);
+    
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    
+    .crypto-icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      
+      &.eth {
+        color: #627EEA;
+      }
+      
+      &.usdc {
+        color: #2775CA;
+      }
+      
+      &.gov {
+        color: #FFD700;
+      }
+      
+      svg {
+        width: 40px;
+        height: 40px;
+      }
+    }
+    
+    .crypto-amount {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+    
+    .crypto-label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+}
+
+// Welcome Root
+.welcome-root {
+  padding: 1.2rem;
+  color: #fff;
+  min-height: 100vh;
+  background: linear-gradient(180deg, rgba(7,7,12,0.9), rgba(18,18,18,0.95));
+}
+
+// Welcome Header
+.welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+  .subtitle {
+    margin: 0;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+  }
+
+  .actions .btn {
+    background: #5D00FF;
+    color: white;
+    border: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+}
+
+// Summary Cards
+.summary-cards {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+
+  .card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    min-width: 140px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+
+    .card-title { color: rgba(255,255,255,0.7); font-size: 0.85rem; }
+    .card-value { font-size: 1.4rem; font-weight: 700; margin-top: 0.2rem; }
+  }
+}
+
+// Tables Grid
+.tables-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .table-panel {
+    background: rgba(255,255,255,0.02);
+    border-radius: 10px;
+    padding: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.03);
+
+    h3 { margin-top: 0; color: #fff; font-size: 1.05rem; }
+
+    .loader { color: rgba(255,255,255,0.7); padding: 0.5rem 0; }
+    .error { color: #ff8b8b; padding: 0.5rem 0; }
+
+    .users-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      color: #e8e8e8;
+
+      thead th {
+        text-align: left;
+        font-size: 0.9rem;
+        padding: 0.6rem 0.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        color: rgba(255,255,255,0.8);
+      }
+
+      tbody td {
+        padding: 0.6rem 0.5rem;
+        border-bottom: 1px dashed rgba(255,255,255,0.02);
+        font-size: 0.9rem;
+      }
+
+      tr:hover td {
+        background: rgba(255,255,255,0.01);
+      }
+    }
+  }
+}

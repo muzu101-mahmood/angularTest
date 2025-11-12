@@ -1,0 +1,66 @@
+<div class="welcome-root" style="margin-top: 50px;">
+  <header class="welcome-header">
+    <div>
+      <h1>Users Dashboard</h1>
+      <p class="subtitle">Data from jsonplaceholder.typicode.com — demo of mergeMap (parallel) vs concatMap (sequential)</p>
+    </div>
+    <div class="actions">
+      <button class="btn" (click)="refreshAll()">Refresh</button>
+    </div>
+  </header>
+
+  <section class="summary-cards">
+    <div class="card">
+      <div class="card-title">Total Users</div>
+      <div class="card-value">{{ total }}</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Parallel Loaded</div>
+      <div class="card-value">{{ mergeResults?.length || 0 }}</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Sequential Loaded</div>
+      <div class="card-value">{{ concatResults?.length || 0 }}</div>
+    </div>
+  </section>
+
+  <section class="tables-grid">
+    <div class="table-panel">
+      <h3>mergeMap (parallel)</h3>
+      <div *ngIf="loadingMerge" class="loader">Loading (parallel)...</div>
+      <div *ngIf="errorMerge" class="error">Error: {{ errorMerge | json }}</div>
+      <table *ngIf="!loadingMerge && mergeResults?.length" class="users-table">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Email</th><th>City</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of mergeResults">
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.details?.address?.city || u.address?.city || '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-panel">
+      <h3>concatMap (sequential)</h3>
+      <div *ngIf="loadingConcat" class="loader">Loading (sequential)...</div>
+      <div *ngIf="errorConcat" class="error">Error: {{ errorConcat | json }}</div>
+      <table *ngIf="!loadingConcat && concatResults?.length" class="users-table">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Username</th><th>Company</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of concatResults">
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.details?.company?.name || u.company?.name || '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
